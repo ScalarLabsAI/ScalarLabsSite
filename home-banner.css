@@ -1,8 +1,8 @@
 .home-page {
-  --home-banner-height: 120px;
+  --home-banner-height: var(--site-wordmark-row-height);
   --home-nav-height: 0px;
   --home-header-height: calc(var(--home-banner-height) + var(--home-nav-height));
-  --home-banner-color: #0a1625;
+  --home-banner-color: var(--site-banner-dark);
 }
 
 .home-page::before {
@@ -18,57 +18,6 @@
 .home-header {
   height: var(--home-header-height);
   background: var(--home-banner-color);
-}
-
-.home-header::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: calc(var(--home-banner-height) * 1.1);
-  height: var(--home-banner-height);
-  background: linear-gradient(#304f6b, #27445e 46%, #244159 83%);
-}
-
-.home-header::after {
-  bottom: auto;
-  height: var(--home-banner-height);
-  background: linear-gradient(transparent 62%, var(--home-banner-color));
-}
-
-.home-banner-art {
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: min(100%, calc(var(--home-banner-height) * 2.9));
-  height: var(--home-banner-height);
-  background: url("banner.png") left center / auto 100% no-repeat;
-  /* Hide the original lettering and let the illustration fade before its pale edge. */
-  mask-image: linear-gradient(
-    to right,
-    transparent calc(var(--home-banner-height) * .94),
-    #000 calc(var(--home-banner-height) * 1.02),
-    #000 46%,
-    rgb(0 0 0 / 55%) 59%,
-    rgb(0 0 0 / 13%) 76%,
-    transparent
-  );
-}
-
-.home-wordmark {
-  position: absolute;
-  z-index: 2;
-  top: calc(var(--home-banner-height) / 2);
-  left: calc(var(--home-banner-height) * .2);
-  transform: translateY(-50%);
-  color: #fff;
-  font: 1.8rem/.87 Georgia, serif;
-  letter-spacing: .015em;
-  text-align: right;
-  text-decoration: none;
-}
-
-.home-wordmark:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
 }
 
 .home-header .nav-list a,
@@ -105,12 +54,7 @@
 
 @media (max-width: 520px) {
   .home-page {
-    --home-banner-height: 88px;
     --home-nav-height: 52px;
-  }
-
-  .home-wordmark {
-    font-size: 1.375rem;
   }
 
   .home-header .nav-bar {

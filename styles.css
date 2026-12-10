@@ -44,7 +44,15 @@ body {
    HEADER / BANNER / NAV
    ========================================= */
 
+:root {
+  --site-wordmark-row-height: 120px;
+  --site-banner-dark: #0a1625;
+}
+
 .site-header {
+  --site-banner-light: #b7cad2;
+  --site-header-background: var(--site-banner-light);
+  --site-banner-bottom-fade: linear-gradient(transparent 62%, var(--site-banner-dark));
   position: fixed;
   top: 0;
   left: 0;
@@ -52,37 +60,85 @@ body {
   height: 120px;
   overflow: hidden;
   z-index: 1000;
-  background-color: #B7CAD2;
+  background: var(--site-header-background);
   box-shadow: 0 2px 10px rgba(7, 27, 52, 0.22);
 }
 
-.banner-bg {
+.site-header:not(.home-header) {
+  --site-banner-area-height: 120px;
+  background:
+    linear-gradient(var(--site-banner-dark), var(--site-banner-dark))
+      top / 100% var(--site-banner-area-height) no-repeat,
+    var(--site-header-background);
+}
+
+.site-header::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  width: 100vw;
-  height: 120px;
-  background-color: #B7CAD2;
-  background-image: url("banner.png");
-  background-position: left center;
-  background-repeat: no-repeat;
-  background-size: auto 100%;
-  image-rendering: -webkit-optimize-contrast;
-  transform: translateZ(0);
-  will-change: transform;
-  backface-visibility: hidden;
-  z-index: 1;
+  inset: 0 auto auto 0;
+  width: calc(var(--site-wordmark-row-height) * 1.1);
+  height: var(--site-wordmark-row-height);
+  background: linear-gradient(#304f6b, #27445e 46%, #244159 83%);
+  pointer-events: none;
 }
 
 .site-header::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(7, 27, 52, 0.03) 0%, rgba(255,255,255,0.00) 34%, rgba(255,255,255,0.08) 100%);
+  inset: 0 0 auto;
+  height: var(--site-wordmark-row-height);
+  background: var(--site-banner-bottom-fade);
   pointer-events: none;
   z-index: 1;
 }
 
+.site-header:not(.home-header)::after {
+  height: var(--site-banner-area-height);
+  /* Begin the lighter background beyond the last curve in the artwork. */
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(var(--site-wordmark-row-height) * 2.03),
+      var(--site-banner-light) calc(var(--site-wordmark-row-height) * 3)
+    ),
+    var(--site-banner-bottom-fade) top / 100% var(--site-wordmark-row-height) no-repeat;
+}
+
+.home-banner-art {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: min(100%, calc(var(--site-wordmark-row-height) * 2.9));
+  height: var(--site-wordmark-row-height);
+  background: url("banner.png") left center / auto 100% no-repeat;
+  /* Hide the lettering baked into the source image before drawing the live wordmark. */
+  mask-image: linear-gradient(
+    to right,
+    transparent calc(var(--site-wordmark-row-height) * .94),
+    #000 calc(var(--site-wordmark-row-height) * 1.02),
+    #000 46%,
+    rgb(0 0 0 / 55%) 59%,
+    rgb(0 0 0 / 13%) 76%,
+    transparent
+  );
+}
+
+.site-wordmark {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--site-wordmark-row-height) / 2);
+  left: calc(var(--site-wordmark-row-height) * .2);
+  transform: translateY(-50%);
+  color: #fff;
+  font: 1.8rem/.87 Georgia, serif;
+  letter-spacing: .015em;
+  text-align: right;
+  text-decoration: none;
+}
+
+.site-wordmark:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
 
 /* Enterprise nav: no floating glass capsule */
 .nav-bar {
@@ -2105,13 +2161,8 @@ main::after {
   .site-header {
     height: 170px;
     overflow: visible;
-    background:
+    --site-header-background:
       linear-gradient(90deg, #072844 0%, #0b3456 34%, #b8d2dc 34%, #c7dde5 100%);
-  }
-
-  .banner-bg {
-    height: 120px;
-    background-size: auto 100%;
   }
 
   body::before {
@@ -2193,10 +2244,6 @@ main::after {
 
   body::before {
     height: 178px;
-  }
-
-  .banner-bg {
-    background-size: auto 100%;
   }
 
   .nav-bar {
@@ -2802,12 +2849,6 @@ body {
     overflow: hidden;
   }
 
-  .banner-bg {
-    width: 100%;
-    height: 120px;
-    background-size: auto 120px;
-  }
-
   .nav-bar {
     position: absolute;
     top: 120px;
@@ -3035,13 +3076,20 @@ body {
 }
 
 @media (max-width: 520px) {
+  :root {
+    --site-wordmark-row-height: 88px;
+  }
+
   .site-header {
     height: 170px;
   }
 
-  .banner-bg {
-    height: 112px;
-    background-size: auto 112px;
+  .site-header:not(.home-header) {
+    --site-banner-area-height: 112px;
+  }
+
+  .site-wordmark {
+    font-size: 1.375rem;
   }
 
   .nav-bar {
