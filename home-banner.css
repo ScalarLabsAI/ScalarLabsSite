@@ -1,0 +1,157 @@
+.home-page {
+  --home-banner-height: 120px;
+  --home-nav-height: 0px;
+  --home-header-height: calc(var(--home-banner-height) + var(--home-nav-height));
+  --home-banner-color: #0a1625;
+}
+
+.home-page::before {
+  height: var(--home-header-height);
+  flex-basis: var(--home-header-height);
+}
+
+.home-page main::before,
+.home-page main::after {
+  top: var(--home-header-height);
+}
+
+.home-header {
+  height: var(--home-header-height);
+  background: var(--home-banner-color);
+}
+
+.home-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: calc(var(--home-banner-height) * 1.1);
+  height: var(--home-banner-height);
+  background: linear-gradient(#304f6b, #27445e 46%, #244159 83%);
+}
+
+.home-header::after {
+  bottom: auto;
+  height: var(--home-banner-height);
+  background: linear-gradient(transparent 62%, var(--home-banner-color));
+}
+
+.home-banner-art {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: min(100%, calc(var(--home-banner-height) * 2.9));
+  height: var(--home-banner-height);
+  background: url("banner.png") left center / auto 100% no-repeat;
+  /* Hide the original lettering and let the illustration fade before its pale edge. */
+  mask-image: linear-gradient(
+    to right,
+    transparent calc(var(--home-banner-height) * .94),
+    #000 calc(var(--home-banner-height) * 1.02),
+    #000 46%,
+    rgb(0 0 0 / 55%) 59%,
+    rgb(0 0 0 / 13%) 76%,
+    transparent
+  );
+}
+
+.home-wordmark {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--home-banner-height) / 2);
+  left: calc(var(--home-banner-height) * .2);
+  transform: translateY(-50%);
+  color: #fff;
+  font: 1.8rem/.87 Georgia, serif;
+  letter-spacing: .015em;
+  text-align: right;
+  text-decoration: none;
+}
+
+.home-wordmark:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.home-header .nav-list a,
+.home-header .nav-list a[aria-current="page"] {
+  color: #e8f1fa;
+}
+
+.home-header .nav-list a:hover,
+.home-header .nav-list a:focus-visible {
+  color: #fff;
+}
+
+.home-header .nav-list a::after {
+  background: #74bef5;
+}
+
+.home-header .nav-list a:focus-visible {
+  outline-color: #a7d8ff;
+}
+
+@media (max-width: 900px) {
+  .home-page {
+    --home-nav-height: 58px;
+  }
+
+  .home-header .nav-bar {
+    top: var(--home-banner-height);
+    height: var(--home-nav-height);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-page {
+    --home-banner-height: 88px;
+    --home-nav-height: 52px;
+  }
+
+  .home-wordmark {
+    font-size: 1.375rem;
+  }
+
+  .home-header .nav-bar {
+    padding-inline: 12px;
+  }
+
+  .home-header .nav-bar nav,
+  .home-header .nav-list {
+    min-width: 0;
+  }
+
+  .home-header .nav-list {
+    height: var(--home-nav-height);
+    justify-content: space-between;
+    gap: .4rem;
+  }
+
+  .home-header .nav-list a {
+    padding-block: 15px;
+    font-size: clamp(.6875rem, 3.2vw, .85rem);
+  }
+
+  .home-page .home-hero {
+    background-image:
+      linear-gradient(
+        180deg,
+        #071321 42%,
+        rgba(7, 19, 33, .94) 53%,
+        rgba(7, 19, 33, .30) 74%
+      ),
+      url("earthknot.png");
+    background-position: center, 85% bottom;
+    background-size: 100% 100%, auto 55%;
+  }
+
+  .home-page .home-hero-grid {
+    padding-top: 34px;
+  }
+
+  .home-page .home-hero-copy h1 {
+    font-size: clamp(2rem, 9.2vw, 2.8rem);
+    line-height: 1.08;
+  }
+}
